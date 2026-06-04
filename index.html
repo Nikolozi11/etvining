@@ -66,11 +66,9 @@
             0% {
                 transform: translateY(0px);
             }
-
             50% {
                 transform: translateY(-15px);
             }
-
             100% {
                 transform: translateY(0px);
             }
@@ -100,15 +98,49 @@
 
         .swiper-button-next,
         .swiper-button-prev {
+            width: 50px !important;
+            height: 50px !important;
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(4px);
+            border-radius: 50% !important;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .swiper:hover .swiper-button-next,
+        .swiper:hover .swiper-button-prev {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+            font-size: 20px !important;
+            font-weight: bold;
+            color: #15803d !important;
+        }
+
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: #15803d !important;
+            transform: scale(1.1);
+        }
+
+        .swiper-button-next:hover::after,
+        .swiper-button-prev:hover::after {
             color: white !important;
-            background: rgba(0, 0, 0, 0.5);
-            width: 40px !important;
-            height: 40px !important;
-            border-radius: 50%;
+        }
+
+        .swiper-pagination-bullet {
+            background: white !important;
+            opacity: 0.6;
         }
 
         .swiper-pagination-bullet-active {
             background: #16a34a !important;
+            opacity: 1;
+            transform: scale(1.2);
         }
 
         .school-card {
@@ -161,6 +193,15 @@
             transform: translateY(-4px);
             box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.2);
         }
+
+        .resource-card {
+            transition: all 0.25s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15);
+        }
     </style>
 </head>
 
@@ -172,8 +213,7 @@
                 <div @click="page = 'home'"
                     class="flex items-center gap-2 font-black text-xl md:text-2xl tracking-tighter cursor-pointer">
                     <img src="./img/assets/logo.webp" class="w-25 h-20 text-white px-2 py-1 rounded-lg italic">
-                    <span class="text-green-800 hidden sm:inline">NATURE'S<span class="text-stone-400 font-light">
-                            DOUBLE CYCLE</span></span>
+                    <span class="text-green-800 hidden sm:inline">NATURE'S<span class="text-stone-400 font-light"> DOUBLE CYCLE</span></span>
                 </div>
                 <div class="hidden md:flex space-x-8 font-bold text-xs uppercase tracking-[0.2em]">
                     <span @click="page = 'home'" :class="page === 'home' ? 'active-page' : ''" class="nav-link"
@@ -241,8 +281,7 @@
                         <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 flex items-center">
                             <div class="max-w-4xl mx-auto px-6 text-white">
                                 <h1 class="text-4xl md:text-7xl font-black">NATURE'S DOUBLE CYCLE</h1>
-                                <p class="text-xl md:text-2xl mt-4 font-bold text-yellow-300">COMPOSTING POWERED BY
-                                    RAINWATER</p>
+                                <p class="text-xl md:text-2xl mt-4 font-bold text-yellow-300">COMPOSTING POWERED BY RAINWATER</p>
                                 <p class="text-lg mt-4">Georgia · Türkiye · Greece · Montenegro</p>
                             </div>
                         </div>
@@ -273,8 +312,7 @@
                         <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 flex items-center">
                             <div class="max-w-4xl mx-auto px-6 text-white">
                                 <h1 class="text-4xl md:text-7xl font-black">NATURE'S DOUBLE CYCLE</h1>
-                                <p class="text-xl md:text-2xl mt-4 font-bold text-yellow-300">COMPOSTING POWERED BY
-                                    RAINWATER</p>
+                                <p class="text-xl md:text-2xl mt-4 font-bold text-yellow-300">COMPOSTING POWERED BY RAINWATER</p>
                                 <p class="text-lg mt-4">Georgia · Türkiye · Greece · Montenegro</p>
                             </div>
                         </div>
@@ -304,17 +342,17 @@
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <template x-for="(news, idx) in newsItems" :key="idx">
                         <article
-                            class="bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-sm hover:shadow-xl transition card-hover news-card"
+                            class="bg-white rounded-3xl overflow-hidden border border-stone-100 shadow-sm hover:shadow-xl transition card-hover news-card p-8"
                             @click="openNewsModal(news)">
-                            <div class="h-56 bg-stone-200 overflow-hidden"><img :src="news.image"
-                                    class="w-full h-full object-cover hover:scale-105 transition duration-500"></div>
-                            <div class="p-8">
-                                <div class="flex justify-between text-xs font-bold text-green-600 uppercase tracking-widest mb-2"
-                                    x-text="news.date"></div>
-                                <h3 class="text-xl font-bold mt-1 mb-3" x-text="news.title"></h3>
-                                <p class="text-stone-500 text-sm leading-relaxed mb-5" x-text="news.excerpt"></p><button
-                                    class="text-xs font-black uppercase border-b-2 border-black pb-1 hover:text-green-600 hover:border-green-600 transition">Read
-                                    Full Story →</button>
+                            <div class="flex justify-between text-xs font-bold text-green-600 uppercase tracking-widest mb-3"
+                                x-text="news.date"></div>
+                            <h3 class="text-xl font-bold mt-1 mb-3" x-text="news.title"></h3>
+                            <p class="text-stone-500 text-sm leading-relaxed mb-4" x-text="news.excerpt"></p>
+                            <div class="flex justify-between items-center mt-2 pt-3 border-t border-stone-100">
+                                <span class="text-xs font-semibold text-amber-600">
+                                    <i class="fas fa-user mr-1"></i> <span x-text="news.teacher"></span>
+                                </span>
+                                <button class="text-xs font-black uppercase border-b-2 border-black pb-1 hover:text-green-600 hover:border-green-600 transition">Read Full Story →</button>
                             </div>
                         </article>
                     </template>
@@ -331,27 +369,21 @@
                     <div class="md:w-2/3">
                         <p class="text-xl leading-relaxed font-medium mb-6" x-text="t[lang].aboutFull"></p>
                         <div class="flex flex-wrap gap-4 mt-6">
-                            <div class="bg-white/20 rounded-full px-4 py-2 backdrop-blur-sm"><i
-                                    class="fas fa-school mr-2"></i> 45+ Schools</div>
-                            <div class="bg-white/20 rounded-full px-4 py-2 backdrop-blur-sm"><i
-                                    class="fas fa-users mr-2"></i> 12k+ Students</div>
-                            <div class="bg-white/20 rounded-full px-4 py-2 backdrop-blur-sm"><i
-                                    class="fas fa-globe mr-2"></i> 4 Countries</div>
+                            <div class="bg-white/20 rounded-full px-4 py-2 backdrop-blur-sm"><i class="fas fa-school mr-2"></i> 45+ Schools</div>
+                            <div class="bg-white/20 rounded-full px-4 py-2 backdrop-blur-sm"><i class="fas fa-users mr-2"></i> 12k+ Students</div>
+                            <div class="bg-white/20 rounded-full px-4 py-2 backdrop-blur-sm"><i class="fas fa-globe mr-2"></i> 4 Countries</div>
                         </div>
                     </div>
-                    <div class="md:w-1/3 flex justify-center"><i
-                            class="fas fa-seedling text-8xl text-yellow-200 floating"></i></div>
+                    <div class="md:w-1/3 flex justify-center"><i class="fas fa-seedling text-8xl text-yellow-200 floating"></i></div>
                 </div>
             </div>
             <div class="grid md:grid-cols-2 gap-12 mt-16">
                 <div class="bg-stone-900 text-white p-10 rounded-3xl shadow-xl">
-                    <h4 class="text-green-400 font-bold mb-4 text-xl"><i class="fas fa-bullseye mr-2"></i> <span
-                            x-text="t[lang].missionTitle"></span></h4>
+                    <h4 class="text-green-400 font-bold mb-4 text-xl"><i class="fas fa-bullseye mr-2"></i> <span x-text="t[lang].missionTitle"></span></h4>
                     <p class="leading-relaxed" x-text="t[lang].missionText"></p>
                 </div>
                 <div class="border-2 border-stone-200 p-10 rounded-3xl shadow-sm">
-                    <h4 class="text-green-700 font-bold mb-4 text-xl"><i class="fas fa-water mr-2"></i> <span
-                            x-text="t[lang].rainTitle"></span></h4>
+                    <h4 class="text-green-700 font-bold mb-4 text-xl"><i class="fas fa-water mr-2"></i> <span x-text="t[lang].rainTitle"></span></h4>
                     <p class="text-stone-600 leading-relaxed" x-text="t[lang].rainText"></p>
                 </div>
             </div>
@@ -367,8 +399,7 @@
             <div class="flex flex-wrap justify-center gap-3 mb-16">
                 <button @click="participantCountryFilter = 'all'"
                     :class="participantCountryFilter === 'all' ? 'bg-green-700 text-white shadow-md' : 'bg-white text-stone-700 border border-stone-200 hover:bg-green-50'"
-                    class="px-6 py-2.5 rounded-full font-bold transition text-sm">🌍 <span
-                        x-text="t[lang].allFilter"></span> (<span x-text="schoolsList.length"></span>)</button>
+                    class="px-6 py-2.5 rounded-full font-bold transition text-sm">🌍 <span x-text="t[lang].allFilter"></span> (<span x-text="schoolsList.length"></span>)</button>
                 <button @click="participantCountryFilter = 'georgia'"
                     :class="participantCountryFilter === 'georgia' ? 'bg-green-700 text-white shadow-md' : 'bg-white text-stone-700 border border-stone-200 hover:bg-green-50'"
                     class="px-6 py-2.5 rounded-full font-bold transition text-sm">🇬🇪 Georgia</button>
@@ -384,20 +415,12 @@
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <template x-for="school in filteredSchools" :key="school.id">
-                    <div
-                        class="school-card rounded-2xl bg-white p-6 shadow-md border border-stone-100 hover:shadow-xl transition-all duration-300">
-                        <div class="flex justify-between items-start mb-3"><span
-                                class="country-badge text-green-800 text-xs font-black uppercase"
-                                x-html="school.countryFlag + ' ' + school.countryName"></span><i
-                                class="fas fa-seedling text-green-600 text-xl opacity-60"></i></div>
+                    <div class="school-card rounded-2xl bg-white p-6 shadow-md border border-stone-100 hover:shadow-xl transition-all duration-300">
+                        <div class="flex justify-between items-start mb-3"><span class="country-badge text-green-800 text-xs font-black uppercase" x-html="school.countryFlag + ' ' + school.countryName"></span><i class="fas fa-seedling text-green-600 text-xl opacity-60"></i></div>
                         <h3 class="text-xl font-bold text-stone-800 mb-2" x-text="school.schoolName"></h3>
-                        <div class="flex items-center gap-2 text-sm text-stone-500 mb-4"><i
-                                class="fas fa-map-marker-alt text-green-600 text-xs"></i><span
-                                x-text="school.location"></span></div>
+                        <div class="flex items-center gap-2 text-sm text-stone-500 mb-4"><i class="fas fa-map-marker-alt text-green-600 text-xs"></i><span x-text="school.location"></span></div>
                         <div class="border-t border-stone-100 pt-3">
-                            <div class="flex items-center gap-3"><i
-                                    class="fas fa-chalkboard-user text-amber-600"></i><span class="font-semibold"
-                                    x-text="school.teacherName"></span></div>
+                            <div class="flex items-center gap-3"><i class="fas fa-chalkboard-user text-amber-600"></i><span class="font-semibold" x-text="school.teacherName"></span></div>
                         </div>
                     </div>
                 </template>
@@ -413,12 +436,10 @@
                 <div class="flex justify-center gap-4">
                     <button @click="galleryFilter = 'photo'"
                         :class="galleryFilter === 'photo' ? 'bg-green-600 text-white shadow-md' : 'bg-white text-stone-700 border border-stone-200 hover:bg-green-50'"
-                        class="px-8 py-3 rounded-full font-bold transition">📸 <span
-                            x-text="t[lang].photoTab"></span></button>
+                        class="px-8 py-3 rounded-full font-bold transition">📸 <span x-text="t[lang].photoTab"></span></button>
                     <button @click="galleryFilter = 'video'"
                         :class="galleryFilter === 'video' ? 'bg-green-600 text-white shadow-md' : 'bg-white text-stone-700 border border-stone-200 hover:bg-green-50'"
-                        class="px-8 py-3 rounded-full font-bold transition">🎬 <span
-                            x-text="t[lang].videoTab"></span></button>
+                        class="px-8 py-3 rounded-full font-bold transition">🎬 <span x-text="t[lang].videoTab"></span></button>
                 </div>
             </div>
 
@@ -503,76 +524,84 @@
                     <div class="gallery-caption">JU Srednja ekonomsko-ugostiteljska škola -Olivera Lucic-Nikić6</div>
                 </div>
 
-                <!-- Georgia - N(N)NL ST.IOANE BOLNELI (10 ფოტო) -->
+                <!-- Georgia - N(N)NL ST.IOANE BOLNELI (13 ფოტო) -->
                 <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
                     <div class="aspect-square bg-stone-200 overflow-hidden"><img
                             src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze1.jpeg"
                             class="w-full h-full object-cover"></div>
-                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia
-                        Razmadze1</div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 1</div>
                 </div>
                 <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
                     <div class="aspect-square bg-stone-200 overflow-hidden"><img
                             src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze2.jpeg"
                             class="w-full h-full object-cover"></div>
-                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia
-                        Razmadze2</div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 2</div>
                 </div>
                 <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
                     <div class="aspect-square bg-stone-200 overflow-hidden"><img
                             src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze3.jpeg"
                             class="w-full h-full object-cover"></div>
-                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia
-                        Razmadze3</div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 3</div>
                 </div>
                 <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
                     <div class="aspect-square bg-stone-200 overflow-hidden"><img
                             src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze4.jpeg"
                             class="w-full h-full object-cover"></div>
-                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia
-                        Razmadze4</div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 4</div>
                 </div>
                 <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
                     <div class="aspect-square bg-stone-200 overflow-hidden"><img
                             src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze5.jpeg"
                             class="w-full h-full object-cover"></div>
-                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia
-                        Razmadze5</div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 5</div>
                 </div>
                 <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
                     <div class="aspect-square bg-stone-200 overflow-hidden"><img
                             src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze6.jpeg"
                             class="w-full h-full object-cover"></div>
-                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia
-                        Razmadze6</div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 6</div>
                 </div>
                 <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
                     <div class="aspect-square bg-stone-200 overflow-hidden"><img
                             src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze7.jpeg"
                             class="w-full h-full object-cover"></div>
-                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia
-                        Razmadze7</div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 7</div>
                 </div>
                 <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
                     <div class="aspect-square bg-stone-200 overflow-hidden"><img
                             src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze8.jpeg"
                             class="w-full h-full object-cover"></div>
-                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia
-                        Razmadze8</div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 8</div>
                 </div>
                 <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
                     <div class="aspect-square bg-stone-200 overflow-hidden"><img
                             src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze9.jpeg"
                             class="w-full h-full object-cover"></div>
-                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia
-                        Razmadze9</div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 9</div>
                 </div>
                 <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
                     <div class="aspect-square bg-stone-200 overflow-hidden"><img
                             src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze10.jpeg"
                             class="w-full h-full object-cover"></div>
-                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia
-                        Razmadze10</div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 10</div>
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
+                    <div class="aspect-square bg-stone-200 overflow-hidden"><img
+                            src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze11.jpeg"
+                            class="w-full h-full object-cover"></div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 11</div>
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
+                    <div class="aspect-square bg-stone-200 overflow-hidden"><img
+                            src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze12.jpeg"
+                            class="w-full h-full object-cover"></div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 12</div>
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
+                    <div class="aspect-square bg-stone-200 overflow-hidden"><img
+                            src="./img/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze13.jpeg"
+                            class="w-full h-full object-cover"></div>
+                    <div class="gallery-caption">N(N)NL ST.IOANE BOLNELI SCHOOL 13</div>
                 </div>
                 <div class="gallery-item rounded-2xl overflow-hidden shadow-md bg-white">
                     <div class="aspect-square bg-stone-200 overflow-hidden"><img
@@ -584,8 +613,7 @@
 
             <div x-show="galleryFilter === 'video'" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <template x-for="(videoItem, idx) in videoGallery" :key="idx">
-                    <div
-                        class="video-card bg-white rounded-2xl overflow-hidden shadow-md border border-stone-100 hover:shadow-xl transition">
+                    <div class="video-card bg-white rounded-2xl overflow-hidden shadow-md border border-stone-100 hover:shadow-xl transition">
                         <video controls class="w-full h-48 object-cover">
                             <source :src="videoItem.src" type="video/mp4">
                         </video>
@@ -599,23 +627,26 @@
 
         <!-- RESOURCES PAGE -->
         <div x-show="page === 'resources'" x-transition class="py-20 max-w-7xl mx-auto px-4">
-            <h2 class="text-5xl font-black text-center mb-20 uppercase tracking-tighter" x-text="t[lang].navResources">
-            </h2>
+            <h2 class="text-5xl font-black text-center mb-6 uppercase tracking-tighter" x-text="t[lang].navResources"></h2>
+            <p class="text-center text-stone-500 mb-16 max-w-2xl mx-auto">Interactive activities, games, and learning materials created by our students and teachers</p>
+            
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <template x-for="res in resources" :key="res.title">
-                    <div
-                        class="bg-white p-8 rounded-[2rem] border border-stone-100 flex items-start gap-6 hover:bg-green-50 transition group shadow-sm">
-                        <div
-                            class="w-16 h-16 rounded-2xl bg-stone-100 flex items-center justify-center group-hover:bg-green-600 group-hover:text-white transition">
-                            <i :class="res.icon" class="text-2xl"></i></div>
-                        <div class="flex-grow">
-                            <h3 class="font-bold text-lg mb-1" x-text="res.title"></h3>
-                            <p class="text-stone-400 text-xs mb-4 uppercase font-bold" x-text="res.type"></p><a
-                                :href="res.link" target="_blank"
-                                class="inline-block text-green-600 font-bold text-sm hover:underline transition"><span
-                                    x-text="t[lang].downloadBtn"></span> →</a>
+                    <a :href="res.link" target="_blank" class="resource-card block bg-white p-6 rounded-2xl border border-stone-200 hover:shadow-lg transition group">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-xl flex items-center justify-center text-2xl" :class="res.bgColor">
+                                <i :class="res.icon"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-lg text-stone-800 group-hover:text-green-600 transition" x-text="res.title"></h3>
+                                <p class="text-stone-400 text-xs mt-1 uppercase tracking-wide" x-text="res.type"></p>
+                                <div class="mt-3 text-green-600 text-sm font-semibold flex items-center gap-1">
+                                    <span>Launch</span>
+                                    <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 </template>
             </div>
         </div>
@@ -625,12 +656,15 @@
         @click.self="modalOpen = false" x-transition>
         <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
             <div class="sticky top-0 bg-white p-4 border-b flex justify-between items-center">
-                <h3 class="text-2xl font-bold" x-text="modalNews.title"></h3><button @click="modalOpen = false"
-                    class="text-3xl">&times;</button>
+                <h3 class="text-2xl font-bold" x-text="modalNews.title"></h3>
+                <button @click="modalOpen = false" class="text-3xl">&times;</button>
             </div>
-            <div class="p-6"><img :src="modalNews.image" class="w-full h-64 object-cover rounded-2xl mb-6">
+            <div class="p-6">
                 <p class="text-stone-500 text-sm mb-2" x-text="modalNews.date"></p>
-                <p class="text-gray-700 whitespace-pre-line" x-text="modalNews.fullText"></p>
+                <p class="text-gray-700 whitespace-pre-line mb-4" x-text="modalNews.fullText"></p>
+                <div class="pt-3 border-t border-stone-100">
+                    <span class="text-sm font-semibold text-amber-600"><i class="fas fa-user mr-1"></i> <span x-text="modalNews.teacher"></span></span>
+                </div>
             </div>
         </div>
     </div>
@@ -645,29 +679,21 @@
                 <div>
                     <h5 class="font-bold mb-6 text-stone-500 uppercase text-xs" x-text="t[lang].explore"></h5>
                     <ul class="space-y-3">
-                        <li @click="page = 'home'" class="hover:text-green-500 cursor-pointer" x-text="t[lang].navHome">
-                        </li>
-                        <li @click="page = 'about'" class="hover:text-green-500 cursor-pointer"
-                            x-text="t[lang].navAbout"></li>
-                        <li @click="page = 'participants'" class="hover:text-green-500 cursor-pointer"
-                            x-text="t[lang].navParticipants"></li>
-                        <li @click="page = 'gallery'" class="hover:text-green-500 cursor-pointer"
-                            x-text="t[lang].navGallery"></li>
-                        <li @click="page = 'resources'" class="hover:text-green-500 cursor-pointer"
-                            x-text="t[lang].navResources"></li>
+                        <li @click="page = 'home'" class="hover:text-green-500 cursor-pointer" x-text="t[lang].navHome"></li>
+                        <li @click="page = 'about'" class="hover:text-green-500 cursor-pointer" x-text="t[lang].navAbout"></li>
+                        <li @click="page = 'participants'" class="hover:text-green-500 cursor-pointer" x-text="t[lang].navParticipants"></li>
+                        <li @click="page = 'gallery'" class="hover:text-green-500 cursor-pointer" x-text="t[lang].navGallery"></li>
+                        <li @click="page = 'resources'" class="hover:text-green-500 cursor-pointer" x-text="t[lang].navResources"></li>
                     </ul>
                 </div>
                 <div>
                     <h5 class="font-bold mb-6 text-stone-500 uppercase text-xs" x-text="t[lang].followUs"></h5>
-                    <div class="flex gap-6 text-3xl"><a href="#" class="hover:text-green-400"><i
-                                class="fab fa-facebook"></i></a><a href="#" class="hover:text-green-400"><i
-                                class="fab fa-instagram"></i></a><a href="#" class="hover:text-green-400"><i
-                                class="fab fa-twitter"></i></a><a href="#" class="hover:text-green-400"><i
-                                class="fab fa-youtube"></i></a></div>
+                    <div class="flex gap-6 text-3xl">
+                        <a href="https://www.instagram.com/nature_duble_cycle?igsh=MWsyenVoNjVoZnZiaA%3D%3D" class="hover:text-green-400"><i class="fab fa-instagram"></i></a>
+                    </div>
                 </div>
             </div>
-            <div class="pt-8 border-t border-stone-800 text-center text-sm text-stone-500">© 2026 Nature's Double Cycle
-            </div>
+            <div class="pt-8 border-t border-stone-800 text-center text-sm text-stone-500">© 2026 Nature's Double Cycle</div>
         </div>
     </footer>
 
@@ -683,33 +709,33 @@
                 participantCountryFilter: 'all',
 
                 videoGallery: [
-                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School1.mp4", title: "Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School1" },
-                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School2.mp4", title: "Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School2" },
-                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School3.mp4", title: "Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School3" },
-                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School4.mp4", title: "Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School4" },
-                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School5.mp4", title: "Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School5" },
-                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School6.mp4", title: "Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School6" },
-                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School7.mp4", title: "Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School7" },
-                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School8.mp4", title: "Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School8" },
-                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School9.mp4", title: "Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School9" },
-                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School10.mp4", title: "Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School10" },
-                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School11.mp4", title: "Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School11" },
-                    { src: "./video/Huriye Gültekin Mathematics Tunceli Anatolian High School/Huriye Gültekin Mathematics Tunceli Anatolian High School1.mp4", title: "Huriye Gültekin Mathematics Tunceli Anatolian High School1" },
-                    { src: "./video/Huriye Gültekin Mathematics Tunceli Anatolian High School/Huriye Gültekin Mathematics Tunceli Anatolian High School2.mp4", title: "Huriye Gültekin Mathematics Tunceli Anatolian High School2" },
-                    { src: "./video/Mareşal Çakmak Social Sciences High School/Mareşal Çakmak Social Sciences High School1.mp4", title: "Mareşal Çakmak Social Sciences High School1" },
-                    { src: "./video/Mareşal Çakmak Social Sciences High School/Mareşal Çakmak Social Sciences High School2.mp4", title: "Mareşal Çakmak Social Sciences High School2" },
-                    { src: "./video/Mareşal Çakmak Social Sciences High School/Mareşal Çakmak Social Sciences High School3.mp4", title: "Mareşal Çakmak Social Sciences High School3" },
-                    { src: "./video/Mareşal Çakmak Social Sciences High School/Mareşal Çakmak Social Sciences High School4.mp4", title: "Mareşal Çakmak Social Sciences High School4" },
-                    { src: "./video/Mareşal Çakmak Social Sciences High School/Mareşal Çakmak Social Sciences High School5.mp4", title: "Mareşal Çakmak Social Sciences High School5" },
-                    { src: "./video/Mareşal Çakmak Social Sciences High School/Mareşal Çakmak Social Sciences High School6.mp4", title: "Mareşal Çakmak Social Sciences High School6" },
-                    { src: "./video/JU Srednja ekonomsko-ugostiteljska škola -Olivera Lucic-Nikić/JU Srednja ekonomsko-ugostiteljska škola -Olivera Lucic-Nikić1.mp4", title: "JU Srednja ekonomsko-ugostiteljska škola -Olivera Lucic-Nikić1" },
-                    { src: "./video/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze1.mp4", title: "N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze1" },
-                    { src: "./video/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze2.mp4", title: "N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze2" },
-                    { src: "./video/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze3.mp4", title: "N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze3" },
-                    { src: "./video/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze4.mp4", title: "N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze4" },
-                    { src: "./video/RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL/RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL1.mp4", title: "RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL" },
-                    { src: "./video/RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL/RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL2.mp4", title: "RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL" },
-                    { src: "./video/RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL/RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL3.mp4", title: "RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL" },
+                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School1.mp4", title: "Sevinç Narin Gülen - Tunceli 1" },
+                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School2.mp4", title: "Sevinç Narin Gülen - Tunceli 2" },
+                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School3.mp4", title: "Sevinç Narin Gülen - Tunceli 3" },
+                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School4.mp4", title: "Sevinç Narin Gülen - Tunceli 4" },
+                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School5.mp4", title: "Sevinç Narin Gülen - Tunceli 5" },
+                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School6.mp4", title: "Sevinç Narin Gülen - Tunceli 6" },
+                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School7.mp4", title: "Sevinç Narin Gülen - Tunceli 7" },
+                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School8.mp4", title: "Sevinç Narin Gülen - Tunceli 8" },
+                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School9.mp4", title: "Sevinç Narin Gülen - Tunceli 9" },
+                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School10.mp4", title: "Sevinç Narin Gülen - Tunceli 10" },
+                    { src: "./video/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School/Sevinç Narin Gülen- Türkiye-Tunceli Anatolian High School11.mp4", title: "Sevinç Narin Gülen - Tunceli 11" },
+                    { src: "./video/Huriye Gültekin Mathematics Tunceli Anatolian High School/Huriye Gültekin Mathematics Tunceli Anatolian High School1.mp4", title: "Huriye Gültekin - Mathematics 1" },
+                    { src: "./video/Huriye Gültekin Mathematics Tunceli Anatolian High School/Huriye Gültekin Mathematics Tunceli Anatolian High School2.mp4", title: "Huriye Gültekin - Mathematics 2" },
+                    { src: "./video/Mareşal Çakmak Social Sciences High School/Mareşal Çakmak Social Sciences High School1.mp4", title: "Mareşal Çakmak High School 1" },
+                    { src: "./video/Mareşal Çakmak Social Sciences High School/Mareşal Çakmak Social Sciences High School2.mp4", title: "Mareşal Çakmak High School 2" },
+                    { src: "./video/Mareşal Çakmak Social Sciences High School/Mareşal Çakmak Social Sciences High School3.mp4", title: "Mareşal Çakmak High School 3" },
+                    { src: "./video/Mareşal Çakmak Social Sciences High School/Mareşal Çakmak Social Sciences High School4.mp4", title: "Mareşal Çakmak High School 4" },
+                    { src: "./video/Mareşal Çakmak Social Sciences High School/Mareşal Çakmak Social Sciences High School5.mp4", title: "Mareşal Çakmak High School 5" },
+                    { src: "./video/Mareşal Çakmak Social Sciences High School/Mareşal Çakmak Social Sciences High School6.mp4", title: "Mareşal Çakmak High School 6" },
+                    { src: "./video/JU Srednja ekonomsko-ugostiteljska škola -Olivera Lucic-Nikić/JU Srednja ekonomsko-ugostiteljska škola -Olivera Lucic-Nikić1.mp4", title: "Montenegro School 1" },
+                    { src: "./video/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze1.mp4", title: "Georgia School 1" },
+                    { src: "./video/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze2.mp4", title: "Georgia School 2" },
+                    { src: "./video/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze3.mp4", title: "Georgia School 3" },
+                    { src: "./video/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze/N(N)NL ST.IOANE BOLNELI SCHOOL OF THE PATRIARCHATE OF GEORGIA-Khatia Razmadze4.mp4", title: "Georgia School 4" },
+                    { src: "./video/RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL/RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL1.mp4", title: "Rami Atatürk High School" },
+                    { src: "./video/RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL/RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL2.mp4", title: "Rami Atatürk High School" },
+                    { src: "./video/RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL/RAMİ ATATÜRK ANADOLU HIGH SCHOOL İSTANBUL3.mp4", title: "Rami Atatürk High School" },
                 ],
 
                 schoolsList: [
@@ -731,23 +757,53 @@
                 },
 
                 resources: [
-                    { title: 'Composting Manual', type: 'PDF', icon: 'far fa-file-pdf', link: './resources/composting_manual.pdf' },
-                    { title: 'Rainwater Guide', type: 'PDF', icon: 'fas fa-water', link: './resources/rainwater_guide.pdf' },
-                    { title: 'Activity Sheets', type: 'PDF', icon: 'far fa-file-alt', link: './resources/activity_sheets.pdf' }
+                    { title: "Compost Crossword", type: "Puzzle Game", icon: "fas fa-puzzle-piece", bgColor: "bg-green-100 text-green-600", link: "https://crosswordlabs.com/view/compost-135" },
+                    { title: "Compost Mind Map", type: "Interactive Diagram", icon: "fas fa-brain", bgColor: "bg-blue-100 text-blue-600", link: "https://app.popplet.com/#/p/7885718" },
+                    { title: "Kahoot! Quiz", type: "Quiz Game", icon: "fas fa-gamepad", bgColor: "bg-purple-100 text-purple-600", link: "https://create.kahoot.it/share/composting-and-mushroom-cultivation-quiz/f5ac55fb-2829-454f-9548-1eb3104c82a8" },
+                    { title: "Crossword Labs", type: "Puzzle Platform", icon: "fas fa-crossword", bgColor: "bg-amber-100 text-amber-600", link: "https://crosswordlabs.com/" },
+                    { title: "Compost Word Game", type: "Vocabulary Puzzle", icon: "fas fa-font", bgColor: "bg-indigo-100 text-indigo-600", link: "https://crosswordlabs.com/view/compost-130" },
+                    { title: "Jigsaw Puzzle 1", type: "Online Puzzle", icon: "fas fa-puzzle-piece", bgColor: "bg-red-100 text-red-600", link: "https://www.jigsawplanet.com/?rc=play&pid=2ca6847b5510" },
+                    { title: "Popplet Map 1", type: "Mind Map", icon: "fas fa-diagram-project", bgColor: "bg-teal-100 text-teal-600", link: "https://app.popplet.com/#/p/7886252" },
+                    { title: "Popplet Map 2", type: "Mind Map", icon: "fas fa-diagram-project", bgColor: "bg-teal-100 text-teal-600", link: "https://app.popplet.com/#/p/7886252" },
+                    { title: "Jigsaw Puzzle 2", type: "Online Puzzle", icon: "fas fa-puzzle-piece", bgColor: "bg-rose-100 text-rose-600", link: "https://www.jigsawplanet.com/?rc=play&pid=23bf2c015b55" },
+                    { title: "Genially Presentation", type: "Interactive Content", icon: "fas fa-star", bgColor: "bg-yellow-100 text-yellow-600", link: "https://view.genially.com/69f0a2d0c07f2c9ae066664c" }
                 ],
 
                 newsItems: [
-                    { id: 1, image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&h=400&fit=crop', date: 'April 2026', title: 'Tbilisi School Milestone', excerpt: 'Students composted 500kg of waste...', fullText: 'The students successfully composted over 500 kilograms of organic waste.' }
+                    {
+                        id: 1,
+                        date: '02 Jun 2026',
+                        title: 'Mushroom harvesting at school',
+                        excerpt: 'Today, at our school, a good news happened for the students involved in the project. We were able to prepare hay with our own hands at school, and after pasteurization, using mushroom mycelium in a cellophane bag, with periodic addition of collected rainwater, we received the first ...',
+                        fullText: 'Today, at our school, a good news happened for the students involved in the project. We were able to prepare hay with our own hands at school, and after pasteurization, using mushroom mycelium in a cellophane bag, with periodic addition of collected rainwater, we received the first harvest of oyster mushrooms. This process taught the students the importance of proper moisture levels (using our rainwater collection system) and the science of decomposition in a controlled environment.',
+                        teacher: 'khatia razmadze'
+                    },
+                    {
+                        id: 2,
+                        date: '01 Jun 2026',
+                        title: 'Last Mushroom Harvest',
+                        excerpt: 'Throughout the project, we took care of our mushrooms every day as if we were caring for a baby, and today we experienced the joy of completing our final harvest. We learned the importance of patience, hard work, and teamwork through firsthand experience. Now, as the project comes to an ...',
+                        fullText: 'Throughout the project, we took care of our mushrooms every day as if we were caring for a baby, and today we experienced the joy of completing our final harvest. We learned the importance of patience, hard work, and teamwork through firsthand experience. Now, as the project comes to an end, these mushrooms symbolize the growth we have all achieved.',
+                        teacher: 'Sevinç Narin Gülen'
+                    },
+                    {
+                        id: 3,
+                        date: '18 May 2026',
+                        title: 'Today, we harvested our first batch of mushrooms!',
+                        excerpt: 'As part of our project activities, we harvested the first mushrooms cultivated by our students. Afterwards, we prepared pizzas at school using our mushrooms and enjoyed tasting the products of our work together. This activity provided students with both practical experience and ...',
+                        fullText: 'As part of our project activities, we harvested the first mushrooms cultivated by our students. Afterwards, we prepared pizzas at school using our mushrooms and enjoyed tasting the products of our work together. This activity provided students with both practical experience and a delicious reward for their hard work in closing the nutrient loop.',
+                        teacher: 'Hale ÖVET KANBALOGLU'
+                    }
                 ],
 
                 openNewsModal(news) { this.modalNews = news; this.modalOpen = true; },
 
                 t: {
-                    en: { label: 'English', navHome: 'Home', navAbout: 'About', navParticipants: 'Participants', navGallery: 'Gallery', navResources: 'Library', latestNews: 'Latest News', participantsTitle: 'Our Schools', aboutFull: 'Cross-border educational initiative uniting Georgia, Türkiye, Greece, and Montenegro.', footerText: 'Composting powered by rainwater.', explore: 'Explore', followUs: 'Follow Us', missionTitle: 'Our Mission', missionText: 'Transform school organic waste into nutrient-rich compost across Georgia, Türkiye, Greece, and Montenegro.', rainTitle: 'Rainwater Integration', rainText: 'Harvested rainwater optimizes compost moisture levels and supports school gardens.', allFilter: 'All', photoTab: 'PHOTOS', videoTab: 'VIDEOS', downloadBtn: 'Download' },
-                    ka: { label: 'ქართული', navHome: 'მთავარი', navAbout: 'პროექტის შესახებ', navParticipants: 'მონაწილეები', navGallery: 'გალერეა', navResources: 'რესურსები', latestNews: 'ახალი ამბები', participantsTitle: 'ჩვენი სკოლები', aboutFull: 'ტრანსსასაზღვრო საგანმანათლებლო ინიციატივა, რომელიც აერთიანებს საქართველოს, თურქეთს, საბერძნეთს და მონტენეგროს.', footerText: 'კომპოსტირება წვიმის წყლით.', explore: 'ნავიგაცია', followUs: 'გამოგვყევით', missionTitle: 'ჩვენი მისია', missionText: 'სკოლის ორგანული ნარჩენების ტრანსფორმაცია მკვებავ კომპოსტად საქართველოში, თურქეთში, საბერძნეთსა და მონტენეგროში.', rainTitle: 'წვიმის წყლის ინტეგრაცია', rainText: 'შეგროვებული წვიმის წყალი აოპტიმალურებს კომპოსტის ტენიანობას და მხარს უჭერს სკოლის ბაღებს.', allFilter: 'ყველა', photoTab: 'ფოტოები', videoTab: 'ვიდეოები', downloadBtn: 'ჩამოტვირთვა' },
-                    tr: { label: 'Türkçe', navHome: 'Ana Sayfa', navAbout: 'Hakkında', navParticipants: 'Katılımcılar', navGallery: 'Galeri', navResources: 'Kaynaklar', latestNews: 'Son Haberler', participantsTitle: 'Okullarımız', aboutFull: 'Gürcistan, Türkiye, Yunanistan ve Karadağ\'ı birleştiren sınır ötesi eğitim girişimi.', footerText: 'Yağmur suyu ile güçlendirilmiş kompostlama.', explore: 'Keşfet', followUs: 'Takip Et', missionTitle: 'Misyonumuz', missionText: 'Gürcistan, Türkiye, Yunanistan ve Karadağ\'da okul organik atıklarını besin açısından zengin komposta dönüştürmek.', rainTitle: 'Yağmur Suyu Entegrasyonu', rainText: 'Toplanan yağmur suyu kompost nem seviyelerini optimize eder ve okul bahçelerini destekler.', allFilter: 'Tümü', photoTab: 'FOTOĞRAFLAR', videoTab: 'VİDEOLAR', downloadBtn: 'İndir' },
-                    el: { label: 'Ελληνικά', navHome: 'Αρχική', navAbout: 'Σχετικά', navParticipants: 'Συμμετέχοντες', navGallery: 'Γκαλερί', navResources: 'Βιβλιοθήκη', latestNews: 'Τελευταία Νέα', participantsTitle: 'Σχολεία μας', aboutFull: 'Διασυνοριακή εκπαιδευτική πρωτοβουλία που ενώνει Γεωργία, Τουρκία, Ελλάδα και Μαυροβούνιο.', footerText: 'Κομποστοποίηση με δύναμη από το βρόχινο νερό.', explore: 'Εξερεύνηση', followUs: 'Ακολουθήστε μας', missionTitle: 'Αποστολή μας', missionText: 'Μετατροπή σχολικών οργανικών αποβλήτων σε πλούσιο λίπασμα σε Γεωργία, Τουρκία, Ελλάδα και Μαυροβούνιο.', rainTitle: 'Ενσωμάτωση Βρόχινου Νερού', rainText: 'Το συλλεγόμενο βρόχινο νερό βελτιστοποιεί την υγρασία του κομπόστ και υποστηρίζει σχολικούς κήπους.', allFilter: 'Όλα', photoTab: 'ΦΩΤΟΓΡΑΦΙΕΣ', videoTab: 'ΒΙΝΤΕΟ', downloadBtn: 'Λήψη' },
-                    me: { label: 'Crnogorski', navHome: 'Početna', navAbout: 'O projektu', navParticipants: 'Učesnici', navGallery: 'Galerija', navResources: 'Resursi', latestNews: 'Najnovije vijesti', participantsTitle: 'Naše škole', aboutFull: 'Prekogranična obrazovna inicijativa koja ujedinjuje Gruziju, Tursku, Grčku i Crnu Goru.', footerText: 'Kompostiranje pomoću kišnice.', explore: 'Istraži', followUs: 'Zapratite nas', missionTitle: 'Naša misija', missionText: 'Transformacija školskog organskog otpada u hranljivi kompost u Gruziji, Turskoj, Grčkoj i Crnoj Gori.', rainTitle: 'Integracija kišnice', rainText: 'Sakupljena kišnica optimizuje nivo vlage u kompostu i podržava školske bašte.', allFilter: 'Sve', photoTab: 'FOTOGRAFIJE', videoTab: 'VIDEO ZAPISI', downloadBtn: 'Preuzmi' }
+                    en: { label: 'English', navHome: 'Home', navAbout: 'About', navParticipants: 'Participants', navGallery: 'Gallery', navResources: 'Library', latestNews: 'Latest News', participantsTitle: 'Our Schools', aboutFull: 'This project aims to instill sustainable environmental awareness in high school students through the recovery of rainwater and the utilization of organic waste in compost production. Students will collect rainwater to provide the necessary moisture for the composting process, gaining hands-on experience with natural cycles. Furthermore, students will discover that household waste can do more than just nourish the soil; through a controlled process, it can be transformed into edible food (mushrooms). Throughout the project, international collaboration will be fostered using digital tools.', footerText: 'Composting powered by rainwater.', explore: 'Explore', followUs: 'Follow Us', missionTitle: 'Our Mission', missionText: 'Transform school organic waste into nutrient-rich compost across Georgia, Türkiye, Greece, and Montenegro.', rainTitle: 'Rainwater Integration', rainText: 'Harvested rainwater optimizes compost moisture levels and supports school gardens.', allFilter: 'All', photoTab: 'PHOTOS', videoTab: 'VIDEOS', downloadBtn: 'Download' },
+                    ka: { label: 'ქართული', navHome: 'მთავარი', navAbout: 'პროექტის შესახებ', navParticipants: 'მონაწილეები', navGallery: 'გალერეა', navResources: 'რესურსები', latestNews: 'ახალი ამბები', participantsTitle: 'ჩვენი სკოლები', aboutFull: 'ამ პროექტის მიზანია საშუალო სკოლის მოსწავლეებში მდგრადი გარემოსდაცვითი ცნობიერების ამაღლება წვიმის წყლის აღდგენისა და კომპოსტის წარმოებაში ორგანული ნარჩენების გამოყენების გზით. მოსწავლეები შეაგროვებენ წვიმის წყალს კომპოსტირების პროცესისთვის საჭირო ტენიანობის უზრუნველსაყოფად, რითაც მიიღებენ პრაქტიკულ გამოცდილებას ბუნებრივი ციკლების შესახებ. გარდა ამისა, მოსწავლეები აღმოაჩენენ, რომ საყოფაცხოვრებო ნარჩენებს შეუძლიათ არა მხოლოდ ნიადაგის გამოკვება; კონტროლირებადი პროცესის მეშვეობით, მათი გარდაქმნა საკვებ საკვებად (სოკოებად) შესაძლებელია. პროექტის განმავლობაში, ციფრული ინსტრუმენტების გამოყენებით, ხელს შეუწყობს საერთაშორისო თანამშრომლობას.', footerText: 'კომპოსტირება წვიმის წყლით.', explore: 'ნავიგაცია', followUs: 'გამოგვყევით', missionTitle: 'ჩვენი მისია', missionText: 'სკოლის ორგანული ნარჩენების ტრანსფორმაცია მკვებავ კომპოსტად საქართველოში, თურქეთში, საბერძნეთსა და მონტენეგროში.', rainTitle: 'წვიმის წყლის ინტეგრაცია', rainText: 'შეგროვებული წვიმის წყალი აოპტიმალურებს კომპოსტის ტენიანობას და მხარს უჭერს სკოლის ბაღებს.', allFilter: 'ყველა', photoTab: 'ფოტოები', videoTab: 'ვიდეოები', downloadBtn: 'ჩამოტვირთვა' },
+                    tr: { label: 'Türkçe', navHome: 'Ana Sayfa', navAbout: 'Hakkında', navParticipants: 'Katılımcılar', navGallery: 'Galeri', navResources: 'Kaynaklar', latestNews: 'Son Haberler', participantsTitle: 'Okullarımız', aboutFull: 'Bu proje, yağmur suyunun geri kazanımı ve organik atıkların kompost üretiminde kullanımı yoluyla lise öğrencilerine sürdürülebilir çevre bilinci kazandırmayı amaçlamaktadır. Öğrenciler, kompostlama süreci için gerekli nemi sağlamak üzere yağmur suyu toplayacak ve doğal döngülerle ilgili uygulamalı deneyim kazanacaklardır. Ayrıca, öğrenciler evsel atıkların sadece toprağı beslemekten daha fazlasını yapabileceğini; kontrollü bir süreçle yenilebilir gıdaya (mantar) dönüştürülebileceğini keşfedeceklerdir. Proje boyunca, dijital araçlar kullanılarak uluslararası iş birliği teşvik edilecektir.', footerText: 'Yağmur suyu ile güçlendirilmiş kompostlama.', explore: 'Keşfet', followUs: 'Takip Et', missionTitle: 'Misyonumuz', missionText: 'Gürcistan, Türkiye, Yunanistan ve Karadağ\'da okul organik atıklarını besin açısından zengin komposta dönüştürmek.', rainTitle: 'Yağmur Suyu Entegrasyonu', rainText: 'Toplanan yağmur suyu kompost nem seviyelerini optimize eder ve okul bahçelerini destekler.', allFilter: 'Tümü', photoTab: 'FOTOĞRAFLAR', videoTab: 'VİDEOLAR', downloadBtn: 'İndir' },
+                    el: { label: 'Ελληνικά', navHome: 'Αρχική', navAbout: 'Σχετικά', navParticipants: 'Συμμετέχοντες', navGallery: 'Γκαλερί', navResources: 'Βιβλιοθήκη', latestNews: 'Τελευταία Νέα', participantsTitle: 'Σχολεία μας', aboutFull: 'Αυτό το έργο στοχεύει στην ενστάλαξη βιώσιμης περιβαλλοντικής συνείδησης σε μαθητές λυκείου μέσω της ανάκτησης του βρόχινου νερού και της αξιοποίησης οργανικών αποβλήτων στην παραγωγή κομποστοποίησης. Οι μαθητές θα συλλέγουν βρόχινο νερό για να παρέχουν την απαραίτητη υγρασία για τη διαδικασία κομποστοποίησης, αποκτώντας πρακτική εμπειρία με τους φυσικούς κύκλους. Επιπλέον, οι μαθητές θα ανακαλύψουν ότι τα οικιακά απόβλητα μπορούν να κάνουν περισσότερα από το να θρέψουν απλώς το έδαφος. Μέσω μιας ελεγχόμενης διαδικασίας, μπορούν να μετατραπούν σε βρώσιμη τροφή (μανιτάρια). Καθ όλη τη διάρκεια του έργου, θα ενισχυθεί η διεθνής συνεργασία χρησιμοποιώντας ψηφιακά εργαλεία.', footerText: 'Κομποστοποίηση με δύναμη από το βρόχινο νερό.', explore: 'Εξερεύνηση', followUs: 'Ακολουθήστε μας', missionTitle: 'Αποστολή μας', missionText: 'Μετατροπή σχολικών οργανικών αποβλήτων σε πλούσιο λίπασμα σε Γεωργία, Τουρκία, Ελλάδα και Μαυροβούνιο.', rainTitle: 'Ενσωμάτωση Βρόχινου Νερού', rainText: 'Το συλλεγόμενο βρόχινο νερό βελτιστοποιεί την υγρασία του κομπόστ και υποστηρίζει σχολικούς κήπους.', allFilter: 'Όλα', photoTab: 'ΦΩΤΟΓΡΑΦΙΕΣ', videoTab: 'ΒΙΝΤΕΟ', downloadBtn: 'Λήψη' },
+                    me: { label: 'Crnogorski', navHome: 'Početna', navAbout: 'O projektu', navParticipants: 'Učesnici', navGallery: 'Galerija', navResources: 'Resursi', latestNews: 'Najnovije vijesti', participantsTitle: 'Naše škole', aboutFull: 'Ovaj projekat ima za cilj da kod srednjoškolaca razvije održivu ekološku svijest kroz sakupljanje kišnice i iskorišćavanje organskog otpada u proizvodnji komposta. Učenici će sakupljati kišnicu kako bi obezbijedili neophodnu vlagu za proces kompostiranja, stičući praktično iskustvo sa prirodnim ciklusima. Pored toga, učenici će otkriti da kućni otpad može učiniti više od samog hranjenja zemljišta; kroz kontrolisani proces, on se može transformisati u jestivu hranu (pečurke). Tokom čitavog projekta, podsticaće se međunarodna saradnja uz korišćenje digitalnih alata.', footerText: 'Kompostiranje pomoću kišnice.', explore: 'Istraži', followUs: 'Zapratite nas', missionTitle: 'Naša misija', missionText: 'Transformacija školskog organskog otpada u hranljivi kompost u Gruziji, Turskoj, Grčkoj i Crnoj Gori.', rainTitle: 'Integracija kišnice', rainText: 'Sakupljena kišnica optimizuje nivo vlage u kompostu i podržava školske bašte.', allFilter: 'Sve', photoTab: 'FOTOGRAFIJE', videoTab: 'VIDEO ZAPISI', downloadBtn: 'Preuzmi' }
                 }
             }
         }
